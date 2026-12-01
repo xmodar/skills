@@ -1,0 +1,24 @@
+/* royal — saturated royal-indigo with soft diagonal light beams in amber and
+   teal; warm amber-to-orange calls to action. Energetic; suits hands-on guides. */
+:root{
+  --scheme:dark;
+  --bg-0:#160d8f; --bg-1:#1d13a8; --bg-2:#2a22c4;
+  --bg-art:linear-gradient(118deg,transparent 0 54%,rgba(255,168,64,.30) 61%,rgba(255,120,60,.10) 68%,transparent 74%),linear-gradient(118deg,transparent 0 14%,rgba(48,214,200,.20) 24%,transparent 36%),linear-gradient(150deg,#1a0f9c 0%,#2a22c9 48%,#1b148f 100%);
+  --bg-print:linear-gradient(118deg,transparent 0 54%,rgba(255,168,64,.30) 61%,rgba(255,120,60,.10) 68%,transparent 74%),linear-gradient(118deg,transparent 0 14%,rgba(48,214,200,.20) 24%,transparent 36%),linear-gradient(150deg,#1a0f9c 0%,#2a22c9 48%,#1b148f 100%);
+  --bg-deco:linear-gradient(62deg,transparent 0 30%,rgba(0,0,20,.12) 30% 52%,transparent 52%);
+  --bg-deco-mask:none;
+  --grain:.14;
+  --ink:#eef0ff; --ink-2:#cfd2fa; --ink-3:#a2a6e6; --head:#ffffff;
+  --glass:rgba(255,255,255,.08); --glass-2:rgba(255,255,255,.14); --line:rgba(255,255,255,.2);
+  --surface:#1e1597; --scrim:rgba(12,6,80,.78); --shadow:rgba(8,4,60,.55); --shadow-soft:rgba(8,4,60,.35);
+  --pill-bg:#ffffff; --pill-ink:#1b148f;
+  --a1:#ffb547; --a1b:#ff7a2f; --a1-ink:#2a1300;
+  --a2:#2fd39a; --a2-ink:#04261a; --a3:#7fd6ff;
+  --a4:#2b22d6; --a4-ink:#ffffff; --a5:#b49bff; --bad:#ff9a86;
+  --paper:#f7f5f0; --card:#ffffff; --p-ink:#1f1d2b; --p-mute:#6b6878; --p-line:#e7e3da; --p-soft:#efece4;
+  --p-blue:#3b32d8; --p-green:#16935f; --p-amber:#c06a00; --p-red:#cc3d3d;
+  --orb:#3b2cff,#5b8cff,#9a5cff,#ff5a7a,#ff9a3c,#3cd2ff;
+  --font-body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --font-head:"Markazi Text","IBM Plex Sans Arabic","Segoe UI",serif;
+  --ease:cubic-bezier(.22,.8,.26,1);
+}

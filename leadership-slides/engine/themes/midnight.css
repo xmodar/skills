@@ -1,0 +1,24 @@
+/* midnight — deep navy stage, amber/mint/sky accents. The look of the reference
+   ministerial decks: calm, high contrast on a projector, light "app windows". */
+:root{
+  --scheme:dark;
+  --bg-0:#070b22; --bg-1:#0c1233; --bg-2:#1b2260;
+  --bg-art:radial-gradient(70vmax 55vmax at 90% -14%,rgba(58,66,214,.40) 0%,rgba(58,66,214,0) 66%),radial-gradient(62vmax 50vmax at -8% 112%,rgba(34,160,150,.20) 0%,rgba(34,160,150,0) 62%),linear-gradient(160deg,#070b22 0%,#0b1136 55%,#0e1442 100%);
+  --bg-print:radial-gradient(1340px 1060px at 90% -14%,rgba(58,66,214,.40) 0%,rgba(58,66,214,0) 66%),radial-gradient(1190px 960px at -8% 112%,rgba(34,160,150,.20) 0%,rgba(34,160,150,0) 62%),linear-gradient(160deg,#070b22 0%,#0b1136 55%,#0e1442 100%);
+  --bg-deco:repeating-radial-gradient(circle at 0% 100%,rgba(255,255,255,.05) 0 1.5px,transparent 1.5px 92px);
+  --bg-deco-mask:radial-gradient(64vmax 64vmax at 0% 100%,#000 0%,transparent 72%);
+  --grain:.10;
+  --ink:#f3f5ff; --ink-2:#cdd3f3; --ink-3:#97a0cf; --head:#ffffff;
+  --glass:rgba(255,255,255,.065); --glass-2:rgba(255,255,255,.11); --line:rgba(255,255,255,.16);
+  --surface:#111846; --scrim:rgba(5,8,30,.78); --shadow:rgba(3,6,30,.6); --shadow-soft:rgba(4,8,40,.35);
+  --pill-bg:#ffffff; --pill-ink:#141b45;
+  --a1:#fdbd4d; --a1b:#ff6633; --a1-ink:#2a1500;
+  --a2:#33cc99; --a2-ink:#06281d; --a3:#66ccff;
+  --a4:#2b33d6; --a4-ink:#ffffff; --a5:#8f7fe0; --bad:#ff8f7a;
+  --paper:#f4f6fb; --card:#ffffff; --p-ink:#141b45; --p-mute:#5b658f; --p-line:#e1e6f2; --p-soft:#eef1fb;
+  --p-blue:#2b33d6; --p-green:#0c9a6e; --p-amber:#b26b00; --p-red:#cf3f3f;
+  --orb:#33cc99,#66ccff,#7f8cff,#8f7fe0,#ff6633,#fdbd4d,#99d633;
+  --font-body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --font-head:"Markazi Text","IBM Plex Sans Arabic","Segoe UI",serif;
+  --ease:cubic-bezier(.22,.8,.26,1);
+}

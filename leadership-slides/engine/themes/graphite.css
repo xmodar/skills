@@ -1,0 +1,24 @@
+/* graphite — near-black, almost monochrome, one electric-blue accent.
+   Minimal and modern; lets demos and numbers carry the screen. */
+:root{
+  --scheme:dark;
+  --bg-0:#0b0d10; --bg-1:#111419; --bg-2:#1b1f26;
+  --bg-art:radial-gradient(80vmax 60vmax at 85% -20%,rgba(77,141,255,.16) 0%,transparent 60%),linear-gradient(180deg,#0e1115 0%,#0b0d10 100%);
+  --bg-print:radial-gradient(1500px 1100px at 85% -20%,rgba(77,141,255,.16) 0%,transparent 60%),linear-gradient(180deg,#0e1115 0%,#0b0d10 100%);
+  --bg-deco:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/80px 80px,linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/80px 80px;
+  --bg-deco-mask:radial-gradient(60vmax 50vmax at 50% 50%,#000 0%,transparent 75%);
+  --grain:.06;
+  --ink:#eceef2; --ink-2:#b9bec8; --ink-3:#848a96; --head:#ffffff;
+  --glass:rgba(255,255,255,.05); --glass-2:rgba(255,255,255,.09); --line:rgba(255,255,255,.13);
+  --surface:#151920; --scrim:rgba(6,7,9,.82); --shadow:rgba(0,0,0,.6); --shadow-soft:rgba(0,0,0,.4);
+  --pill-bg:#ffffff; --pill-ink:#0b0d10;
+  --a1:#4d9fff; --a1b:#7b6bff; --a1-ink:#0b0d10;
+  --a2:#3ecf8e; --a2-ink:#03210f; --a3:#8ab4ff;
+  --a4:#4d9fff; --a4-ink:#0b0d10; --a5:#a495ff; --bad:#ff8a7a;
+  --paper:#f5f6f8; --card:#ffffff; --p-ink:#15181d; --p-mute:#626875; --p-line:#e3e6eb; --p-soft:#eef0f3;
+  --p-blue:#2f6fe0; --p-green:#139462; --p-amber:#b06a00; --p-red:#cc3d3d;
+  --orb:#4d9fff,#8ab4ff,#ffffff,#7b6bff,#3ecf8e;
+  --font-body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --font-head:"Markazi Text","IBM Plex Sans Arabic","Segoe UI",serif;
+  --ease:cubic-bezier(.22,.8,.26,1);
+}

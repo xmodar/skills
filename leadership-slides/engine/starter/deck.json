@@ -1,0 +1,22 @@
+{
+  "title": "الذكاء الاصطناعي للقيادات",
+  "short_title": "الذكاء الاصطناعي للقيادات",
+  "lang": "ar",
+  "theme": "midnight",
+  "mode": "talk",
+  "minutes": 40,
+  "presenter": "اسم مقدّم الورشة",
+  "host": "الجهة المستضيفة",
+  "date": "",
+  "parts": [
+    { "id": "why", "label": "أهميته" },
+    { "id": "uses", "label": "استخداماته" },
+    { "id": "lead", "label": "للقيادات" },
+    { "id": "care", "label": "المسؤولية" },
+    { "id": "end", "label": "الخاتمة" }
+  ],
+  "brand": {
+    "logos": ["brand/host-logo.svg"],
+    "colors": {}
+  }
+}

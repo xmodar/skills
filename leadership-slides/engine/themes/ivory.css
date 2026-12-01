@@ -1,0 +1,24 @@
+/* ivory — light, minimal and elegant: warm paper stage, charcoal type, gold and
+   teal accents. For bright rooms, daytime sessions and print-heavy audiences. */
+:root{
+  --scheme:light;
+  --bg-0:#f3efe6; --bg-1:#fbf9f4; --bg-2:#e9e3d6;
+  --bg-art:radial-gradient(70vmax 55vmax at 92% -10%,rgba(15,122,108,.08) 0%,transparent 65%),radial-gradient(60vmax 45vmax at -5% 110%,rgba(176,135,62,.12) 0%,transparent 62%),linear-gradient(160deg,#fbf9f4 0%,#f6f2ea 60%,#f1ece2 100%);
+  --bg-print:radial-gradient(1300px 1000px at 92% -10%,rgba(15,122,108,.08) 0%,transparent 65%),radial-gradient(1100px 850px at -5% 110%,rgba(176,135,62,.12) 0%,transparent 62%),linear-gradient(160deg,#fbf9f4 0%,#f6f2ea 60%,#f1ece2 100%);
+  --bg-deco:repeating-linear-gradient(90deg,rgba(30,30,40,.04) 0 1px,transparent 1px 160px);
+  --bg-deco-mask:linear-gradient(180deg,transparent 0%,#000 40%,transparent 100%);
+  --grain:.05;
+  --ink:#262a33; --ink-2:#4b505d; --ink-3:#7d8291; --head:#14161c;
+  --glass:rgba(255,255,255,.72); --glass-2:#ffffff; --line:rgba(20,22,30,.12);
+  --surface:#fffdf8; --scrim:rgba(243,239,230,.84); --shadow:rgba(60,50,25,.18); --shadow-soft:rgba(60,50,25,.12);
+  --pill-bg:#14161c; --pill-ink:#ffffff;
+  --a1:#8a6122; --a1b:#b4552f; --a1-ink:#ffffff;
+  --a2:#0f7a6c; --a2-ink:#ffffff; --a3:#2f6fae;
+  --a4:#14161c; --a4-ink:#ffffff; --a5:#6b5ca5; --bad:#b4442f;
+  --paper:#fdfcf9; --card:#ffffff; --p-ink:#1d2230; --p-mute:#666b78; --p-line:#e8e3d8; --p-soft:#f1ede4;
+  --p-blue:#2f5fa0; --p-green:#0f7a6c; --p-amber:#a0660f; --p-red:#b4442f;
+  --orb:#0f7a6c,#2f6fae,#8a6122,#c4623a,#6b5ca5,#3f9b8a;
+  --font-body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --font-head:"Markazi Text","IBM Plex Sans Arabic","Segoe UI",serif;
+  --ease:cubic-bezier(.22,.8,.26,1);
+}

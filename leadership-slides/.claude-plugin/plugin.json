@@ -1,0 +1,6 @@
+{
+  "name": "leadership-slides",
+  "version": "0.1.0",
+  "description": "Research a host entity and its leaders, propose session concepts, and build single-file interactive HTML decks for senior audiences: presenter-led talks with staged demos, or hands-on workshops with app simulators. Includes editing, versioning, themes and host branding.",
+  "keywords": ["slides", "presentation", "workshop", "leadership", "html", "arabic", "rtl", "simulator"]
+}
