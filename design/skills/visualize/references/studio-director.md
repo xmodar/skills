@@ -1,0 +1,70 @@
+# Studio Director — Shell, Storyboard & QA Bridge Contract (`v4.0`)
+
+`src/studio/director.mjs` compiles `modelSrc`, `engineBundle`, `steps`, `evidence`, and optional `voice` into one zero-dependency offline HTML file with Dim & Illuminate, Progressive Reveal, collision-aware callouts, Evidence drawer, and live-verified `tryOut` challenges.
+
+## 1. `studioPage(options)` Contract (Strict Keys — Misnamed Keys Throw!)
+
+```js
+const html = studioPage({
+  title: "How a Jet Engine Works",           // Required: 3-6 words
+  about: "High-bypass cutaway turbofan",     // Single-line caption (NOT 'subtitle')
+  hint: "Drag to orbit · Scroll to zoom",    // Default for Engine A; pass "" for Engine C
+  sceneId: "turbofan-studio",                // Required slug
+  themeDefault: "light",                     // "light" | "dark"
+  variants: [                                // Use 'name' (NOT 'id'); never override variant keys in step.sim!
+    { name: "airliner", label: "Airliner (8:1)", defaults: { bypassRatio: 8, throttlePct: 85 } },
+    { name: "fighter",  label: "Fighter (1:1)",  defaults: { bypassRatio: 1, throttlePct: 85 } },
+  ],
+  controls: [                                // Use 'id' (NOT 'key'); optional `values: [8, 16, 32]` for discrete stops
+    { id: "throttlePct", label: "Throttle", min: 20, max: 100, step: 1, unit: "%" },
+  ],
+  telemetry: [                               // 2-4 quiet top-right KPIs; formatSrc(sim, params, variant)
+    { id: "fanPushPct", label: "Fan push", formatSrc: "(s) => `${s.fanPushPct}%`" },
+  ],
+  steps: STEPS,                              // 5-7 storyboard beats
+  evidence: JSON.parse(readFileSync(join(HERE, "evidence.json"), "utf8")),
+  voice: VOICE,                              // Parsed voice.json or null (--no-voice)
+  modelSrc,                                  // Raw JS defining `function simModel(params, variant, t?)`
+  engineBundle,                              // esbuild IIFE setting `globalThis.STUDIO_SCENE = { mount }`
+});
+```
+
+## 2. Step Schema (`steps[]`)
+
+```js
+{
+  step: 0,
+  tab: "Squeeze & burn",                     // 1-3 words for top step pill
+  title: "30× compression and steady burning",
+  narration: "Plain, spoken explanation...", // Optional `narrationByVariant: { [variant]: "..." }`
+  variant: undefined,                        // Optional: lock a preset on step entry; omit to keep learner's choice
+  focus: ["compressor", "combustor"],        // string[] | null (null = all neutral)
+  accents: { compressor: "gold", combustor: "ember" }, // NOT 'focusAccents'
+  reveal: ["fan", "compressor", "combustor"],// string[] | null
+  camera: { preset: "core_burner", zoom: 1.45 },
+  sim: { throttlePct: 100 },                 // Step overrides ONLY — never override variant-owned keys!
+  callouts: [                                // HARD MAX 2 (Engine A) / MAX 1 outer-margin (Engine C)
+    { target: "compressor", label: "30× compressor", place: "top" }, // place: "top"|"bottom"|"left"|"right"
+  ],
+  tryOut: {                                  // Include 1-2 verified challenges (usually on final step)
+    prompt: "Reach ≥ 90% throttle in Fighter mode.",
+    checkSrc: "(sim, params, variant) => variant === 'fighter' && sim.throttlePct >= 90",
+    successText: "Verified! Core jet dominates thrust at 1:1 bypass.",
+  },
+}
+```
+
+## 3. Single Source of Truth (`simModel`) & Voiceover
+
+- Pure, deterministic `export function simModel(params, variant, t = 0)` — zero DOM, zero randomness, zero `NaN` (including when `t` is omitted). Drives animation, telemetry, and `tryOut.checkSrc`.
+- Challenge verified status clears automatically if the learner moves sliders back out of the passing condition.
+- Load voice conditionally in `build.mjs`:
+  ```js
+  const voicePath = join(HERE, "voice.json");
+  const VOICE = !process.argv.includes("--no-voice") && existsSync(voicePath) ? JSON.parse(readFileSync(voicePath, "utf8")) : null;
+  ```
+- Keyboard & deep links: `←/→` steps, `Space` play/pause, `T` Tune, `D` Dark/Light, `M` mute, `C` captions, `R` reset; `#step=3&theme=dark&variant=fighter`.
+
+## 4. Headless QA Bridge (`window.__studio`)
+
+`steps`, `currentStep`, `variant`, `seekStep(k)`, `setVariant(name)`, `setSim(patch)`, `setTheme(t)`, `toggleControls(b)`, `state()`, and `diagnostics()` (`engineKind`, `registeredIds`, `cameraPresets`, `variantKeys`, `controls`, `stepsMeta`, `compileErrors`, `runtimeIssues`).

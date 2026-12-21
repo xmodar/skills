@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1770 664">
+  <defs>
+    <linearGradient id="g" x1="296" x2="296" y1="52" y2="612" gradientUnits="userSpaceOnUse">
+      <stop offset=".02" stop-color="#34c38f"/>
+      <stop offset=".5" stop-color="#1f9fc0"/>
+      <stop offset=".95" stop-color="#1e2f6a"/>
+    </linearGradient>
+    <path id="a" d="M96 52h400a96 96 0 0 1 96 96v368a96 96 0 0 1-96 96H96a96 96 0 0 1-96-96V148a96 96 0 0 1 96-96z"/>
+    <path id="b" d="M156 382h48a16 16 0 0 1 16 16v116a16 16 0 0 1-16 16h-48a16 16 0 0 1-16-16V398a16 16 0 0 1 16-16zM272 282h48a16 16 0 0 1 16 16v216a16 16 0 0 1-16 16h-48a16 16 0 0 1-16-16V298a16 16 0 0 1 16-16zM388 172h48a16 16 0 0 1 16 16v326a16 16 0 0 1-16 16h-48a16 16 0 0 1-16-16V188a16 16 0 0 1 16-16z"/>
+    <path id="c" fill-rule="evenodd" d="M700 207h100a125 125 0 0 1 0 250H700zM756 263v138h44a69 69 0 0 0 0-138zM985 207h180v56h-124v41h104v56h-104v41h124v56H985zM1225 457V207h62l68 130 68-130h62v250h-56V312l-52 100h-44l-52-100v145zM1545 332a112.5 125 0 1 1 225 0a112.5 125 0 1 1-225 0zM1601 332a56.5 69 0 1 0 113 0a56.5 69 0 1 0-113 0z"/>
+    <g id="light">
+      <use href="#a" fill="url(#g)"/>
+      <use href="#b" fill="#fff"/>
+      <use href="#c" fill="#7b868c"/>
+    </g>
+    <g id="dark" fill="#fff">
+      <use href="#a" fill="url(#g)"/>
+      <use href="#b"/>
+      <use href="#c"/>
+    </g>
+    <g id="mono" fill="#fff">
+      <use href="#a"/>
+      <use href="#c"/>
+    </g>
+  </defs>
+  <use href="#light"/>
+</svg>
