@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="{{AUTHOR}}">
+<title>{{TITLE}} | أكاديمية سدايا</title>
+<style>
+/*@FONTS@*/
+:root{
+  --bg:#081230;--ink:#eef3fb;--muted:#9fb0cf;--faint:#6f81a6;--glass:rgba(255,255,255,.055);--gline:rgba(255,255,255,.12);
+  --g1:#34c38f;--g2:#f0b34a;--g3:#7f8cff;--g4:#3cc6e6;--ok:#5ff0b0;--navy:#1e2f6a;
+  --ff:"Markazi Text","Noto Naskh Arabic",Tahoma,serif;
+}
+*,*:before,*:after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--ff);-webkit-font-smoothing:antialiased}
+button{font-family:var(--ff)}
+.num{font-feature-settings:"tnum";font-family:var(--ff)}
+.ltr{direction:ltr;unicode-bidi:isolate}
+
+/* ===== background ===== */
+.bgfx{position:fixed;inset:0;overflow:hidden;background:radial-gradient(1200px 800px at 50% 120%,#13265e 0%,transparent 60%),linear-gradient(180deg,#071029 0%,#0b1840 100%)}
+.bgfx i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:drift 22s ease-in-out infinite alternate}
+.bgfx i:nth-child(1){width:700px;height:700px;background:#1c6f8a;top:-200px;right:-150px}
+.bgfx i:nth-child(2){width:600px;height:600px;background:#1f8f6a;bottom:-250px;left:-120px;animation-delay:-8s;opacity:.35}
+.bgfx i:nth-child(3){width:500px;height:500px;background:#3b3f9e;top:30%;left:35%;animation-delay:-14s;opacity:.28}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-80px,60px) scale(1.15)}}
+.bgfx:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:60px 60px;mask-image:radial-gradient(circle at 50% 45%,#000 0%,transparent 75%);-webkit-mask-image:radial-gradient(circle at 50% 45%,#000 0%,transparent 75%)}
+
+/* ===== fixed 1600x900 stage, scaled to fit ===== */
+.vp{position:fixed;inset:0;overflow:hidden;direction:ltr}
+.stage{width:1600px;height:900px;position:absolute;left:50%;top:50%;transform-origin:center center;direction:rtl}
+
+/* ===== 3D logo: hero on opening, docks top-left elsewhere ===== */
+#logo{position:absolute;left:0;top:0;width:600px;height:140px;z-index:30;perspective:1200px;transition:transform 1.05s cubic-bezier(.7,0,.2,1);pointer-events:none}
+#logo .rot{position:absolute;inset:0;transform-style:preserve-3d}
+#logo .sw{position:absolute;inset:0;transform-style:preserve-3d;animation:sway 8s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotateX(10deg) rotateY(-18deg)}50%{transform:rotateX(4deg) rotateY(16deg)}}
+#logo img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#logo img.dp{filter:brightness(.35) saturate(.6)}
+#logo .glow{position:absolute;left:10%;right:10%;top:80%;height:80px;background:radial-gradient(closest-side,rgba(60,198,230,.35),transparent);filter:blur(18px);transition:opacity .6s}
+#logo.dock .glow{opacity:0}
+#logo.dock .sw{animation:none;transform:none}
+
+/* ===== scenes + header ===== */
+.scene{position:absolute;inset:0;visibility:hidden;opacity:0;transition:opacity .4s ease;pointer-events:none}
+.scene.on{visibility:visible;opacity:1;pointer-events:auto}
+.hd{position:absolute;top:64px;right:96px;left:330px}
+.kick{display:inline-flex;align-items:center;gap:12px;font-size:20px;font-weight:600;color:var(--g1)}
+.kick:before{content:"";width:28px;height:3px;border-radius:2px;background:currentColor}
+.hd h2{margin:6px 0 0;font-size:56px;line-height:1.2;font-weight:700;color:#fff}
+.lead{position:absolute;top:196px;right:96px;left:96px;margin:0;font-size:26px;line-height:1.5;color:var(--muted)}
+
+/* ===== opening ===== */
+.open-t{position:absolute;left:0;right:0;top:372px;text-align:center;z-index:2}
+.open-t h1{margin:0;font-size:84px;line-height:1.2;font-weight:700;background:linear-gradient(90deg,#ffffff,#bfe9ff 60%,#9ff0cf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.open-t p{margin:14px 0 0;font-size:30px;color:var(--muted)}
+.open-d{position:absolute;top:56px;left:96px;font-size:19px;font-weight:600;color:#dfe7fb;border:1px solid var(--gline);border-radius:30px;padding:6px 18px;background:var(--glass)}
+
+/* ===== KPI / stat tiles ===== */
+.eff{position:absolute;top:236px;left:96px;right:96px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:232px 232px;gap:18px}
+.tile{border-radius:24px;background:var(--glass);border:1px solid var(--gline);padding:24px 26px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;backdrop-filter:blur(6px)}
+.tile:before{content:"";position:absolute;inset:0;background:radial-gradient(400px 200px at 100% 0%,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%)}
+.tile b{position:relative;font-size:76px;line-height:1;font-weight:700;color:var(--c)}
+.tile b small{font-size:28px;color:var(--muted);font-weight:600;margin-right:8px}
+.tile h4{position:relative;margin:10px 0 0;font-size:27px;font-weight:700;color:#fff;line-height:1.2}
+.tile p{position:relative;margin:2px 0 0;font-size:21px;color:var(--muted);line-height:1.35}
+.tile .tg{position:absolute;top:20px;left:20px;font-size:16px;font-weight:700;padding:3px 14px;border-radius:20px;background:rgba(95,240,176,.14);color:var(--ok)}
+.tile .tg.w{background:rgba(240,179,74,.16);color:var(--g2)}
+.tile.wide{grid-column:span 2}
+.tile .ld{position:relative;height:6px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:14px;overflow:hidden}
+.tile .ld:after{content:"";position:absolute;top:0;bottom:0;width:35%;background:linear-gradient(90deg,transparent,var(--g2),transparent);animation:ldm 2s ease-in-out infinite}
+@keyframes ldm{0%{right:-35%}100%{right:100%}}
+
+/* ===== white icon cards (risks, features, components) ===== */
+.cards{position:absolute;top:236px;left:96px;right:96px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px 32px}
+.comp{border-radius:20px;background:#fff;color:#0f1c3f;padding:20px 22px;display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;box-shadow:0 16px 40px rgba(0,0,0,.3);min-height:168px}
+.comp .ic{width:52px;height:52px;border-radius:14px;background:#e9f7f1;display:grid;place-items:center}
+.comp .ic svg{width:26px;height:26px;stroke:#1f8a63}
+.comp h4{margin:0 0 4px;font-size:27px;font-weight:700;line-height:1.2}
+.comp p{margin:0;font-size:21px;color:#5d6b82;line-height:1.35}
+.comp.goal{background:linear-gradient(135deg,#f0b34a,#e08a2e);color:#fff}
+.comp.goal p{color:#fff6e8}
+.comp.goal .ic{background:rgba(255,255,255,.22)}
+.comp.goal .ic svg{stroke:#fff}
+
+/* ===== glass columns / lanes (levels, tiers, options) ===== */
+.lanes{position:absolute;top:236px;left:96px;right:96px;display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:32px;align-items:start}
+.lanes.tracked{top:260px}
+.lanes.tracked:before{content:"";position:absolute;top:-36px;left:28px;right:28px;height:3px;border-radius:2px;background:linear-gradient(270deg,var(--g1) 0%,var(--g1) 40%,var(--g2) 60%,rgba(255,255,255,.15) 85%)}
+.scol{position:relative;min-height:330px;border-radius:24px;background:var(--glass);border:1px solid var(--gline);padding:22px 24px}
+.scol .sn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;font-weight:700;color:#081230;background:var(--c,var(--g1))}
+.scol h3{margin:12px 0 6px;font-size:32px;font-weight:700;color:#fff;line-height:1.2}
+.scol p{margin:0;font-size:23px;color:var(--muted);line-height:1.4}
+.scol .hr{margin-top:10px;font-size:19px;font-weight:600;color:#dfe7fb}
+.scol.cur{border:2px solid var(--g2);background:rgba(240,179,74,.07);box-shadow:0 0 60px rgba(240,179,74,.15)}
+.here{position:absolute;top:-16px;left:22px;background:var(--g2);color:#081230;font-size:17px;font-weight:700;padding:3px 14px;border-radius:20px}
+
+/* ===== journey flow (numbered icon rings with arrows) ===== */
+.jflow{position:absolute;top:360px;left:96px;right:96px;display:grid;grid-template-columns:repeat(var(--n,6),1fr);gap:18px}
+.jn{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;position:relative}
+.jn .ring{width:116px;height:116px;border-radius:34px;display:grid;place-items:center;background:linear-gradient(150deg,#34c38f 0%,#1f7f8e 50%,#1e2f6a 100%);box-shadow:0 14px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35);position:relative}
+.jn .ring svg{width:54px;height:54px;stroke:#fff}
+.jn .ring i{position:absolute;top:-12px;right:-12px;width:36px;height:36px;border-radius:50%;background:var(--g2);color:#081230;font-style:normal;font-weight:700;font-size:20px;display:grid;place-items:center}
+.jn h4{margin:0;font-size:30px;font-weight:700;color:#fff;line-height:1.2}
+.jn p{margin:-8px 0 0;font-size:20px;color:var(--muted);line-height:1.35}
+.jn:not(:last-child):after{content:"";position:absolute;top:57px;left:calc(-50% + 48px);width:calc(100% - 114px);height:3px;background:linear-gradient(270deg,rgba(95,240,176,.85),rgba(95,240,176,.3))}
+.jn:not(:last-child):before{content:"";position:absolute;top:51px;left:calc(-50% + 40px);border:7.5px solid transparent;border-right:11px solid rgba(95,240,176,.85);border-left:0}
+
+/* ===== stage stepper + process rows ===== */
+.stp{position:absolute;top:150px;left:96px;display:flex;gap:6px}
+.stp>span{font-size:16px;font-weight:700;padding:3px 12px;border-radius:20px;background:rgba(255,255,255,.07);color:var(--faint);border:1px solid var(--gline);white-space:nowrap}
+.stp>span.d{color:var(--ok);border-color:rgba(95,240,176,.35)}
+.stp>span.c{background:var(--g2);color:#081230;border-color:var(--g2)}
+.proc{position:absolute;top:200px;left:96px;right:96px;height:542px;display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:10px}
+.proc.r3{grid-template-rows:repeat(3,minmax(0,1fr));gap:14px}
+.prow{background:#fff;border-radius:18px;display:grid;grid-template-columns:272px 1fr 236px;overflow:hidden;color:#0f1c3f;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.prow .t{display:flex;align-items:center;gap:14px;padding:0 20px;background:#eef6f2}
+.prow .t i{flex:none;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-style:normal;font-size:22px;font-weight:700;color:#fff;background:linear-gradient(150deg,#34c38f 0%,#1f7f8e 50%,#1e2f6a 100%)}
+.prow .t h4{margin:0;font-size:25px;font-weight:700;line-height:1.2}
+.prow .m{margin:0;padding:8px 26px;align-self:center;font-size:21px;line-height:1.42;color:#34415c}
+.prow .o{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:0 20px;border-right:1px solid #e3eaf1}
+.prow .o span{font-size:15px;font-weight:700;color:#8391a6}
+.prow .o b{font-size:19px;font-weight:700;color:#1f7a5c;line-height:1.3}
+.proc.r3 .prow .m{font-size:22px;line-height:1.5}
+.proc.r3 .prow .t h4{font-size:27px}
+
+/* ===== white panel: matrix (RACI), chip table, gantt ===== */
+.gp{position:absolute;top:196px;left:96px;right:96px;background:#fff;border-radius:24px;padding:16px 20px;color:#0f1c3f;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.gh{font-size:18px;color:#5d6b82;text-align:center;padding:4px 0 10px;border-bottom:1.5px solid #e3e8f0;line-height:1.3;font-weight:600}
+.gh.td{color:#9a6512;font-weight:700}
+.gh.rdy{color:#1f8a63;font-weight:700}
+.ll{display:flex;align-items:center;gap:10px;border-bottom:1px solid #eef1f6;font-size:21px;font-weight:700;line-height:1.2}
+.ll i{width:36px;height:32px;border-radius:10px;background:var(--c);color:#fff;font-style:normal;display:grid;place-items:center;font-size:14px;flex:none;direction:ltr}
+.gc{border-bottom:1px solid #eef1f6;padding:7px 0;display:flex;flex-direction:column;gap:5px;justify-content:center;min-height:52px;position:relative;z-index:1}
+.chip{font-size:17px;font-weight:600;padding:5px 6px;border-radius:9px;text-align:center;background:color-mix(in srgb,var(--c) 13%,#fff);color:color-mix(in srgb,var(--c) 70%,#0f1c3f);border:1px solid color-mix(in srgb,var(--c) 28%,#fff);line-height:1.2}
+.chip b{direction:ltr;unicode-bidi:isolate;font-size:13px;margin-left:5px;opacity:.85}
+.ctab{display:grid;grid-template-columns:230px repeat(var(--n,6),1fr);column-gap:8px}
+.gnote{display:flex;gap:26px;align-items:center;margin-top:10px;font-size:18px;color:#5d6b82}
+.gnote .k{display:inline-block;width:26px;height:14px;border-radius:5px;margin-left:7px;vertical-align:-2px}
+/* gantt */
+.gg{display:grid;grid-template-columns:230px repeat(var(--n,8),1fr);column-gap:6px;position:relative}
+.gg .gc{min-height:44px;padding:4px 0}
+.gg .ll{min-height:44px}
+.wbar,.pbar,.vbar{align-self:center;height:38px;border-radius:10px;color:#fff;font-size:18px;font-weight:700;display:grid;place-items:center;text-align:center;padding:0 8px;position:relative;z-index:1}
+.wbar{background:linear-gradient(135deg,var(--c,#2fa77d),color-mix(in srgb,var(--c,#2fa77d) 70%,#0f1c3f))}
+.pbar{background:linear-gradient(135deg,#1e2f6a,#2b4290);font-size:17px}
+.vbar{height:34px;border-radius:9px;background:repeating-linear-gradient(135deg,#efbf68 0 8px,#e0a23a 8px 16px);font-size:17px}
+.tdcol,.rdcol{position:absolute;top:-6px;bottom:0;border-radius:10px;z-index:0}
+.tdcol{background:rgba(240,179,74,.09);border-inline:2px solid #e0a23a}
+.rdcol{background:rgba(52,195,143,.10);border-inline:2px solid #2fa77d}
+.tdtag{position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:#e0a23a;color:#fff;font-size:16px;font-weight:700;padding:2px 12px;border-radius:20px;white-space:nowrap}
+.rdcol .tdtag{background:#2fa77d}
+/* RACI */
+.rg{display:grid;grid-template-columns:290px repeat(var(--n,5),1fr);column-gap:8px}
+.rg .h{font-size:17px;font-weight:700;color:#fff;background:#1e2f6a;text-align:center;padding:8px 6px;border-radius:10px;margin-bottom:6px;line-height:1.2}
+.rg .h.a{background:transparent;color:#5d6b82;text-align:right}
+.rg .a2{font-size:20px;font-weight:700;display:flex;align-items:center;min-height:46px;border-bottom:1px solid #eef1f6}
+.rg .x{display:grid;place-items:center;min-height:46px;border-bottom:1px solid #eef1f6}
+.rx{min-width:52px;text-align:center;padding:3px 10px;border-radius:10px;font-size:15px;font-weight:700;direction:ltr;font-family:Arial,sans-serif}
+.rA{background:#1e2f6a;color:#fff}.rR{background:#2fa77d;color:#fff}.rC{background:#e6e9fb;color:#3d4ab0}.rI{background:#f1f4f8;color:#7a879c}.rN{color:#c3cad6}
+.rleg{display:flex;gap:26px;margin-top:12px;font-size:18px;color:#5d6b82}
+.rleg>span{display:flex;align-items:center;gap:8px}
+
+/* ===== closing asks (light up one by one) ===== */
+.asks{position:absolute;top:236px;left:96px;right:96px;display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:18px}
+.ask{border-radius:24px;background:var(--glass);border:1px solid var(--gline);padding:24px 22px;min-height:300px;display:flex;flex-direction:column;gap:14px;transition:box-shadow .6s,border-color .6s}
+.ask .n{font-size:20px;font-weight:700;color:var(--faint)}
+.ask h4{margin:0;font-size:27px;font-weight:700;color:#fff;line-height:1.25}
+.ask .ck{margin-top:auto;width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,255,255,.2);display:grid;place-items:center;color:transparent;transition:all .5s;font-family:Arial,sans-serif}
+.ask.lit{border-color:rgba(95,240,176,.7);box-shadow:0 0 0 2px rgba(95,240,176,.5),0 18px 50px rgba(95,240,176,.15)}
+.ask.lit .ck{background:var(--g1);border-color:var(--g1);color:#081230}
+
+/* ===== chrome: dots, pager, progress bar ===== */
+.dots{position:fixed;left:24px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:50}
+.dots button{width:11px;height:11px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.25);cursor:pointer;position:relative;transition:transform .3s,background .3s}
+.dots button.on{background:var(--g2);transform:scale(1.4)}
+.dots button span{position:absolute;left:22px;top:50%;transform:translateY(-50%);white-space:nowrap;font:600 16px var(--ff);color:#081230;background:#fff;padding:3px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+.dots button:hover span,.dots button:focus-visible span{opacity:1}
+.dots button:focus-visible{outline:3px solid var(--g2);outline-offset:3px}
+.pager{position:fixed;bottom:20px;left:24px;display:flex;align-items:center;gap:6px;z-index:50}
+.pager button{width:40px;height:40px;border-radius:50%;border:1px solid var(--gline);background:rgba(255,255,255,.07);color:#fff;cursor:pointer;display:grid;place-items:center}
+.pager button:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
+.pager .pg{min-width:64px;text-align:center;color:var(--muted);font-weight:600;font-size:17px}
+.pager .fsall{margin-right:8px}
+.fsall .i-off{display:none}
+body.isfs .fsall .i-on{display:none}
+body.isfs .fsall .i-off{display:block}
+.bar{position:fixed;top:0;right:0;height:3px;background:linear-gradient(270deg,var(--g1),var(--g2));z-index:51;transition:width .9s cubic-bezier(.7,0,.2,1)}
+body.print .dots,body.print .pager,body.print .bar{display:none}
+body.print *,body.print *:before,body.print *:after{transition:none!important;animation:none!important}
+@media (prefers-reduced-motion:reduce){#logo .sw,.bgfx i,.tile .ld:after{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bgfx"><i></i><i></i><i></i></div>
+<div class="bar" id="bar"></div>
+<div class="vp"><div class="stage" id="stage">
+
+  <div id="logo" aria-hidden="true"><div class="glow"></div><div class="rot"><div class="sw" id="lsw"></div></div></div>
+
+  <!-- ===================== SLIDES =====================
+       One <section class="scene" data-name="..."> per slide (data-name = nav-dot label).
+       data-logo="hero" shows the big logo (opening only). Every element that should
+       animate in gets data-e (they stagger in document order).
+       Delete the example slides you do not need; duplicate the ones you do. -->
+
+  <!-- 1. Opening -->
+  <section class="scene" data-name="البداية" data-logo="hero">
+    <span class="open-d num" data-e>{{DATE}}</span>
+    <div class="open-t"><h1 data-e>{{TITLE}}</h1><p data-e>{{SUBTITLE}}</p></div>
+  </section>
+
+  <!-- 2. Journey / agenda: 3–6 numbered icon rings, read right-to-left -->
+  <section class="scene" data-name="رحلة المتدرب">
+    <div class="hd"><span class="kick" data-e>نموذج التشغيل</span><h2 data-e>رحلة المتدرب</h2></div>
+    <div class="jflow" style="--n:5">
+      <div class="jn" data-e><span class="ring"><svg data-icon="user-add"></svg><i class="num">1</i></span><h4>القبول</h4></div>
+      <div class="jn" data-e><span class="ring"><svg data-icon="clipboard"></svg><i class="num">2</i></span><h4>تحديد المستوى</h4></div>
+      <div class="jn" data-e><span class="ring"><svg data-icon="grad"></svg><i class="num">3</i></span><h4>التدريب</h4></div>
+      <div class="jn" data-e><span class="ring"><svg data-icon="shield"></svg><i class="num">4</i></span><h4>التقييم</h4></div>
+      <div class="jn" data-e><span class="ring"><svg data-icon="badge"></svg><i class="num">5</i></span><h4>الشارة</h4></div>
+    </div>
+  </section>
+
+  <!-- 3. Numbers: 4x2 tiles, data-count animates the number; .wide spans 2; .tg tag -->
+  <section class="scene" data-name="بالأرقام">
+    <div class="hd"><span class="kick" data-e>نظرة عامة</span><h2 data-e>البرنامج بالأرقام</h2></div>
+    <div class="eff">
+      <div class="tile" data-e style="--c:#9ff0cf"><b class="num" data-count="63">0</b><h4>مقررا</h4><p>في المسارات</p></div>
+      <div class="tile" data-e style="--c:#8fd8ff"><b class="num"><span data-count="141">0</span><small>ساعة</small></b><h4>الأساسيات المشتركة</h4><p>6 مقررات</p></div>
+      <div class="tile" data-e style="--c:#b8c2ff"><b class="num"><span data-count="318">0</span><small>ساعة</small></b><h4>حتى مستوى مساعد</h4><p>المسار الأول</p></div>
+      <div class="tile" data-e style="--c:#7fe3f5"><b class="num"><span data-count="308">0</span><small>ساعات</small></b><h4>حتى مستوى مساعد</h4><p>المسار الثاني</p></div>
+      <div class="tile" data-e style="--c:#ffffff"><b class="num" data-count="3">0</b><h4>مستويات</h4><p>مساعد، ومشارك، وخبير</p></div>
+      <div class="tile wide" data-e style="--c:#f0b34a"><span class="tg w">قيد التطوير</span><b class="num" data-count="4">0</b><h4>مقررات</h4><p>نص توضيحي قصير</p><div class="ld"></div></div>
+      <div class="tile" data-e style="--c:#34c38f"><b class="num">21-26<small>ساعة</small></b><h4>لكل مقرر</h4><p>دورة مكثفة</p></div>
+    </div>
+  </section>
+
+  <!-- 4. Lanes: 2–4 glass columns; .tracked adds the gradient track; .cur + .here highlight one -->
+  <section class="scene" data-name="المستويات">
+    <div class="hd"><span class="kick" data-e>المتطلبات السابقة</span><h2 data-e>المستويات وشروط الالتحاق</h2></div>
+    <div class="lanes tracked" style="--n:4">
+      <div class="scol" data-e style="--c:#34c38f"><span class="sn num">1</span><h3>الأساسيات</h3><p>وصف موجز للمستوى وشرط الالتحاق به</p><div class="hr num">6 مقررات · 141 ساعة</div></div>
+      <div class="scol cur" data-e style="--c:#f0b34a"><span class="here">نقطة البدء</span><span class="sn num">2</span><h3>مستوى مساعد</h3><p>بعد الأساسيات أو اجتياز اختبار تحديد المستوى</p><div class="hr num">7 مقررات</div></div>
+      <div class="scol" data-e style="--c:#7f8cff"><span class="sn num">3</span><h3>مستوى مشارك</h3><p>بعد مقررات المستوى السابق</p><div class="hr num">13 مقررا</div></div>
+      <div class="scol" data-e style="--c:#3cc6e6"><span class="sn num">4</span><h3>مستوى خبير</h3><p>بعد المقررات الأساسية في المستوى السابق</p><div class="hr num">9 مقررات</div></div>
+    </div>
+  </section>
+
+  <!-- 4b. Chip table: white panel grid. First row = .gh headers (first one empty), then per row: .ll label + one .gc per column -->
+  <section class="scene" data-name="تسلسل المقررات">
+    <div class="hd"><span class="kick" data-e>المتطلبات السابقة</span><h2 data-e>تسلسل المقررات</h2></div>
+    <div class="gp" data-e><div class="ctab" style="--n:4">
+      <div class="gh"></div><div class="gh">الخطوة <span class="num">1</span></div><div class="gh">الخطوة <span class="num">2</span></div><div class="gh">الخطوة <span class="num">3</span></div><div class="gh">الخطوة <span class="num">4</span></div>
+      <div class="ll"><i style="--c:#5b6be0">AE</i>المسار الأول</div>
+      <div class="gc"><span class="chip" style="--c:#2fa77d"><b>FN-101</b>بايثون</span></div>
+      <div class="gc"><span class="chip" style="--c:#2fa77d"><b>FN-102</b>سطر الأوامر</span><span class="chip" style="--c:#2fa77d"><b>FN-103</b>الرياضيات</span></div>
+      <div class="gc"><span class="chip" style="--c:#5b6be0"><b>AE-201</b>أسس تعلم الآلة</span></div>
+      <div class="gc"><span class="chip" style="--c:#5b6be0"><b>AE-202</b>التعلم العميق</span></div>
+      <div class="ll" style="border-bottom:0"><i style="--c:#1f9fc0">DS</i>المسار الثاني</div>
+      <div class="gc" style="border-bottom:0"><span class="chip" style="--c:#2fa77d"><b>FN-101</b>بايثون</span></div>
+      <div class="gc" style="border-bottom:0"><span class="chip" style="--c:#2fa77d"><b>FN-104</b>SQL</span></div>
+      <div class="gc" style="border-bottom:0"><span class="chip" style="--c:#1f9fc0"><b>DS-201</b>الاستدلال الإحصائي</span></div>
+      <div class="gc" style="border-bottom:0"></div>
+    </div>
+      <div class="gnote"><span><span class="k" style="background:#2fa77d"></span>الأساسيات المشتركة</span><span><span class="k" style="background:#5b6be0"></span>المسار الأول</span><span><span class="k" style="background:#1f9fc0"></span>المسار الثاني</span></div>
+    </div>
+  </section>
+
+  <!-- 5. Process stage: stepper (data-st = current step, names in STEPS) + 3 or 4 rows -->
+  <section class="scene" data-name="القبول">
+    <div class="hd"><span class="kick" data-e>المرحلة <span class="num">1</span> من <span class="num">5</span></span><h2 data-e>القبول</h2></div>
+    <div class="stp" data-st="1" data-e></div>
+    <div class="proc">
+      <div class="prow" data-e><div class="t"><i class="num">1</i><h4>عنوان الخطوة</h4></div><p class="m">وصف الخطوة في جملتين أو ثلاث: من يفعل ماذا، ومتى، وبأي أداة، وما الذي يترتب عليه.</p><div class="o"><span>المنفذ</span><b>الجهة المنفذة</b></div></div>
+      <div class="prow" data-e><div class="t"><i class="num">2</i><h4>عنوان الخطوة</h4></div><p class="m">وصف الخطوة في جملتين أو ثلاث: من يفعل ماذا، ومتى، وبأي أداة، وما الذي يترتب عليه.</p><div class="o"><span>المنفذ</span><b>الجهة المنفذة</b></div></div>
+      <div class="prow" data-e><div class="t"><i class="num">3</i><h4>عنوان الخطوة</h4></div><p class="m">وصف الخطوة في جملتين أو ثلاث: من يفعل ماذا، ومتى، وبأي أداة، وما الذي يترتب عليه.</p><div class="o"><span>المنفذ</span><b>الجهة المنفذة</b></div></div>
+      <div class="prow" data-e><div class="t"><i class="num">4</i><h4>عنوان الخطوة</h4></div><p class="m">وصف الخطوة في جملتين أو ثلاث: من يفعل ماذا، ومتى، وبأي أداة، وما الذي يترتب عليه.</p><div class="o"><span>المنفذ</span><b>الجهة المنفذة</b></div></div>
+    </div>
+  </section>
+
+  <!-- 6. Icon cards: 3x2 white cards (risks + mitigation, features, principles). .goal = amber highlight -->
+  <section class="scene" data-name="المخاطر">
+    <div class="hd"><span class="kick" data-e>إدارة المخاطر</span><h2 data-e>المخاطر وإجراءات المعالجة</h2></div>
+    <div class="cards">
+      <div class="comp" data-e><span class="ic"><svg data-icon="robot"></svg></span><div><h4>الخطر الأول</h4><p>إجراء المعالجة في سطر أو سطرين</p></div></div>
+      <div class="comp" data-e><span class="ic"><svg data-icon="user-x"></svg></span><div><h4>الخطر الثاني</h4><p>إجراء المعالجة في سطر أو سطرين</p></div></div>
+      <div class="comp" data-e><span class="ic"><svg data-icon="trend-down"></svg></span><div><h4>الخطر الثالث</h4><p>إجراء المعالجة في سطر أو سطرين</p></div></div>
+      <div class="comp" data-e><span class="ic"><svg data-icon="lock"></svg></span><div><h4>الخطر الرابع</h4><p>إجراء المعالجة في سطر أو سطرين</p></div></div>
+      <div class="comp" data-e><span class="ic"><svg data-icon="wrench"></svg></span><div><h4>الخطر الخامس</h4><p>إجراء المعالجة في سطر أو سطرين</p></div></div>
+      <div class="comp" data-e><span class="ic"><svg data-icon="calendar"></svg></span><div><h4>الخطر السادس</h4><p>إجراء المعالجة في سطر أو سطرين</p></div></div>
+    </div>
+  </section>
+
+  <!-- 7. RACI matrix (rendered from RACI data in the script) -->
+  <section class="scene" data-name="مصفوفة المسؤوليات">
+    <div class="hd"><span class="kick" data-e>الحوكمة</span><h2 data-e>مصفوفة المسؤوليات</h2></div>
+    <div class="gp" data-e style="top:192px"><div class="rg" id="rg"></div>
+      <div class="rleg"><span><span class="rx rR">R</span>المنفذ</span><span><span class="rx rA">A</span>صاحب الاعتماد</span><span><span class="rx rC">C</span>يستشار</span><span><span class="rx rI">I</span>يحاط علما</span></div></div>
+  </section>
+
+  <!-- 8. Roadmap gantt (rendered from ROADMAP data in the script) -->
+  <section class="scene" data-name="خطة التشغيل">
+    <div class="hd"><span class="kick" data-e>من تاريخ الاعتماد</span><h2 data-e>خطة التشغيل</h2></div>
+    <div class="gp" data-e style="top:192px"><div class="gg" id="gg"></div>
+      <div class="gnote"><span><span class="k" style="background:#1e2f6a"></span>الإعداد</span><span><span class="k" style="background:repeating-linear-gradient(135deg,#efbf68 0 5px,#e0a23a 5px 10px)"></span>التطوير</span><span><span class="k" style="background:#2fa77d"></span>تشغيل مستمر</span></div>
+    </div>
+  </section>
+
+  <!-- 9. Closing asks: numbered cards that light up one after another -->
+  <section class="scene" data-name="المطلوب">
+    <div class="hd"><span class="kick" data-e>للاعتماد</span><h2 data-e>المطلوب</h2></div>
+    <div class="asks" style="--n:4">
+      <div class="ask" data-e><span class="n num">01</span><h4>الطلب الأول بصيغة فعل اعتماد واضح</h4><span class="ck">✓</span></div>
+      <div class="ask" data-e><span class="n num">02</span><h4>الطلب الثاني</h4><span class="ck">✓</span></div>
+      <div class="ask" data-e><span class="n num">03</span><h4>الطلب الثالث</h4><span class="ck">✓</span></div>
+      <div class="ask" data-e><span class="n num">04</span><h4>الطلب الرابع</h4><span class="ck">✓</span></div>
+    </div>
+  </section>
+
+</div></div>
+<nav class="dots" id="dots" aria-label="المشاهد"></nav>
+<div class="pager"><button id="prev" aria-label="السابق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 15l-6-6-6 6"/></svg></button><span class="pg num" id="pg"></span><button id="next" aria-label="التالي"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button><button id="fsall" class="fsall" aria-label="تكبير العرض على كامل الشاشة" title="ملء الشاشة (F)"><svg class="i-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><svg class="i-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button></div>
+<script>
+(()=>{
+'use strict';
+const LOGO='@LOGO@';
+
+/* ===================== DATA (edit per deck) ===================== */
+/* Stepper names for .stp[data-st] process slides */
+const STEPS=['القبول','تحديد المستوى','التدريب','التقييم','الشارة'];
+/* RACI: roles across, then rows [activity, ...one value per role]; values A, R, A/R, C, I, - */
+const ROLES=['اللجنة التوجيهية','إدارة العمليات','مشرف المسار','المدرب','فريق الشارات'];
+const RACI=[
+ ['اعتماد السياسات','A','R','C','I','C'],
+ ['القبول وتحديد المستوى','I','A/R','C','I','I'],
+ ['تنفيذ التدريب','I','A','C','R','-'],
+ ['اختبار الشارة','I','C','I','-','A/R']
+];
+/* Gantt: MONTHS columns; TODAY / START = month index highlighted (0 to hide).
+   Row: {l:label, i:short code or '', c:color, from, to (omit = to end), cls:'pbar'|'vbar' + txt, or none = continuous wbar} */
+const MONTHS=8,TODAY=1,START=3,COL_LABEL='الشهر',TODAY_TAG='الاعتماد',START_TAG='بدء التشغيل';
+const ROADMAP=[
+ {l:'الإعداد',i:'',c:'#1e2f6a',from:1,to:2,cls:'pbar',txt:'السياسات والاتفاقيات'},
+ {l:'تطوير المحتوى',i:'',c:'#e0a23a',from:1,to:5,cls:'vbar',txt:'وصف التطوير'},
+ {l:'المسار الأول',i:'AE',c:'#5b6be0',from:3},
+ {l:'المسار الثاني',i:'DS',c:'#1f9fc0',from:4}
+];
+/* ================================================================ */
+
+/* Icon library: <svg data-icon="name"></svg> anywhere in a slide */
+const ICONS={
+ chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5v3M15 2.5v3M9 18.5v3M15 18.5v3M2.5 9h3M2.5 15h3M18.5 9h3M18.5 15h3"/>',
+ chart:'<path d="M3 20.5h18"/><path d="M5 16.5l4.5-4.5 3.5 3 6-7"/><circle cx="9.5" cy="12" r="1.2"/><circle cx="13" cy="15" r="1.2"/><circle cx="19" cy="8" r="1.2"/>',
+ layers:'<path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5l9 4.5 9-4.5"/>',
+ 'user-add':'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M19 8v6M16 11h6"/>',
+ 'user-x':'<circle cx="9" cy="8" r="3.4"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M17 11l4 4M21 11l-4 4"/>',
+ clipboard:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4"/><path d="M9 13l2 2 4-4"/>',
+ grad:'<path d="M2 9.5l10-5 10 5-10 5z"/><path d="M6 11.5v4.8c3.2 2.3 8.8 2.3 12 0v-4.8"/><path d="M22 9.5v6"/>',
+ pulse:'<path d="M3 12h4l3-7 4 14 3-7h4"/>',
+ shield:'<path d="M12 2.5l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+ badge:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/>',
+ robot:'<rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M9 16.5h6"/>',
+ 'trend-down':'<path d="M3 7l6 6 4-4 8 8"/><path d="M21 11v6h-6"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+ wrench:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+ calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>'
+};
+document.querySelectorAll('svg[data-icon]').forEach(s=>{const k=s.dataset.icon;if(!ICONS[k]){console.warn('unknown icon',k);return}
+ s.setAttribute('viewBox','0 0 24 24');s.setAttribute('fill','none');if(!s.getAttribute('stroke'))s.setAttribute('stroke','currentColor');
+ s.setAttribute('stroke-width',s.getAttribute('stroke-width')||'2');s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');s.setAttribute('aria-hidden','true');s.innerHTML=ICONS[k]});
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const print=/[?&]print=1/.test(location.search);
+if(print)document.body.classList.add('print');
+const stage=document.getElementById('stage');
+
+/* 3D logo extrusion */
+const sw=document.getElementById('lsw');let lh='';
+for(let i=12;i>=1;i--)lh+=`<img class="dp" src="${LOGO}" alt="" style="transform:translateZ(${-i*2.2}px)">`;
+sw.innerHTML=lh+`<img src="${LOGO}" alt="">`;
+
+/* stepper */
+document.querySelectorAll('.stp[data-st]').forEach(el=>{const k=+el.dataset.st;el.innerHTML=STEPS.map((n,i)=>`<span class="${i+1<k?'d':i+1===k?'c':''}"><b class="num">${i+1}</b> ${n}</span>`).join('')});
+
+/* RACI */
+const rg=document.getElementById('rg');
+if(rg){const RC={A:'rA','A/R':'rA',R:'rR',C:'rC',I:'rI','-':'rN'};rg.style.setProperty('--n',ROLES.length);
+ rg.innerHTML='<div class="h a">النشاط</div>'+ROLES.map(r=>`<div class="h">${r}</div>`).join('')+
+ RACI.map((row,ri)=>{const bb=ri===RACI.length-1?' style="border-bottom:0"':'';return `<div class="a2"${bb}>${row[0]}</div>`+row.slice(1).map(v=>`<div class="x"${bb}><span class="rx ${RC[v]||'rN'}">${v==='-'?'—':v}</span></div>`).join('')}).join('')}
+
+/* Gantt */
+const gg=document.getElementById('gg');let placeMarks=()=>{};
+if(gg){gg.style.setProperty('--n',MONTHS);
+ let g='<div class="gh"></div>'+Array.from({length:MONTHS},(_,i)=>`<div class="gh${i+1===TODAY?' td':''}${i+1===START?' rdy':''}">${COL_LABEL} <span class="num">${i+1}</span></div>`).join('');
+ ROADMAP.forEach((r,ri)=>{const bb=ri===ROADMAP.length-1?' style="border-bottom:0"':'';const to=r.to||MONTHS;
+  g+=`<div class="ll"${bb}><i style="--c:${r.c}">${r.i||'•'}</i>${r.l}</div>`;
+  for(let m=1;m<r.from;m++)g+=`<div class="gc"${bb}></div>`;
+  if(r.cls)g+=`<div class="${r.cls} num" style="grid-column:span ${to-r.from+1}">${r.txt}</div>`;
+  else g+=`<div class="wbar" style="grid-column:span ${to-r.from+1};--c:${r.c}">${r.txt||'تشغيل مستمر'}</div>`;
+  for(let m=to+1;m<=MONTHS;m++)g+=`<div class="gc"${bb}></div>`});
+ if(TODAY)g+=`<div class="tdcol" id="tdcol"><span class="tdtag">${TODAY_TAG}</span></div>`;
+ if(START)g+=`<div class="rdcol" id="rdcol"><span class="tdtag">${START_TAG}</span></div>`;
+ gg.innerHTML=g;
+ const placeCol=(idx,id)=>{const col=document.getElementById(id);if(!col)return;const h=gg.querySelectorAll('.gh')[idx];col.style.right=(gg.clientWidth-h.offsetLeft-h.offsetWidth-3)+'px';col.style.width=(h.offsetWidth+6)+'px'};
+ placeMarks=()=>{if(TODAY)placeCol(TODAY,'tdcol');if(START)placeCol(START,'rdcol')}}
+
+/* asks light-up, counters */
+const lightAsks=sc=>{const a=[...sc.querySelectorAll('.ask')];a.forEach(x=>{clearTimeout(x._t);x.classList.remove('lit')});a.forEach((x,i)=>x._t=setTimeout(()=>x.classList.add('lit'),reduce||print?0:1000+i*350))};
+const count=sc=>sc.querySelectorAll('[data-count]').forEach(el=>{const t=parseFloat(el.dataset.count),dec=+el.dataset.dec||0;if(reduce||print){el.textContent=t.toFixed(dec);return}const t0=performance.now()+300,dur=1400;const f=now=>{const p=Math.min(1,Math.max(0,(now-t0)/dur));const e=1-Math.pow(1-p,3);el.textContent=(t*e).toFixed(dec);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+
+/* logo positions: [centerX, centerY, scale] */
+const logo=document.getElementById('logo');
+const LP={hero:[800,230,.95],dock:[196,98,.31]};
+const logoTo=(p,inst)=>{const [x,y,s]=LP[p];if(inst)logo.style.transition='none';logo.style.transform=`translate(${x-300}px,${y-70}px) scale(${s})`;logo.classList.toggle('dock',p==='dock');if(inst){void logo.offsetWidth;logo.style.transition=''}};
+
+/* emergence: [data-e] items rise and fade in, staggered */
+const emerge=scene=>{const items=[...scene.querySelectorAll('[data-e]')];
+ items.forEach(el=>{el.style.transition='none';el.style.transform='translateY(26px)';el.style.opacity='0'});
+ void stage.offsetWidth;
+ items.forEach((el,i)=>{const d=120+i*70;el.style.transition=`transform .8s cubic-bezier(.16,1,.3,1) ${d}ms,opacity .6s ease ${d}ms`;el.style.transform='none';el.style.opacity='1'})};
+const toggleAll=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+document.getElementById('fsall').onclick=toggleAll;
+document.addEventListener('fullscreenchange',()=>document.body.classList.toggle('isfs',document.fullscreenElement===document.documentElement));
+
+/* navigation */
+const scenes=[...document.querySelectorAll('.scene')];
+const dots=document.getElementById('dots');dots.innerHTML=scenes.map(s=>`<button aria-label="${s.dataset.name}"><span>${s.dataset.name}</span></button>`).join('');
+const db=[...dots.children];db.forEach((b,i)=>b.onclick=()=>go(i));
+const pg=document.getElementById('pg'),bar=document.getElementById('bar');
+let cur=-1,busy=false;
+const pad=n=>String(n).padStart(2,'0');
+function apply(n){
+ scenes.forEach((s,i)=>s.classList.toggle('on',i===n));
+ db.forEach((b,i)=>b.classList.toggle('on',i===n));pg.textContent=pad(n+1)+' / '+pad(scenes.length);bar.style.width=(n/Math.max(1,scenes.length-1)*100)+'%';
+ try{history.replaceState(null,'','#'+(n+1))}catch(e){}
+ if(scenes[n].querySelector('#gg'))requestAnimationFrame(placeMarks);
+ if(scenes[n].querySelector('[data-count]'))count(scenes[n]);
+ if(scenes[n].querySelector('.ask'))lightAsks(scenes[n]);
+}
+function go(n,first){
+ if(n<0||n>=scenes.length||n===cur||busy&&!first)return;
+ cur=n;
+ logoTo(scenes[n].dataset.logo==='hero'?'hero':'dock',!!first||print);
+ if(reduce||print||first){apply(n);if(!reduce&&!print)emerge(scenes[n]);return}
+ busy=true;
+ scenes.forEach(s=>s.classList.remove('on'));
+ setTimeout(()=>{apply(n);emerge(scenes[n]);setTimeout(()=>busy=false,700)},300);
+}
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('prev').onclick=()=>go(cur-1);
+/* RTL deck: Left/Down/Space/Enter = next, Right/Up = previous, F = fullscreen */
+addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' ','ArrowLeft','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}else if(['ArrowUp','PageUp','ArrowRight'].includes(e.key)){e.preventDefault();go(cur-1)}else if(e.key==='Home')go(0);else if(e.key==='End')go(scenes.length-1);else if(e.key.length===1&&'fFب'.includes(e.key))toggleAll();});
+let acc=0,wt=0;addEventListener('wheel',e=>{e.preventDefault();if(busy)return;acc+=e.deltaY;clearTimeout(wt);wt=setTimeout(()=>acc=0,180);if(Math.abs(acc)>45){go(cur+(acc>0?1:-1));acc=0}},{passive:false});
+let ty=null,tx=null;addEventListener('touchstart',e=>{ty=e.touches[0].clientY;tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(ty===null)return;const dy=ty-e.changedTouches[0].clientY,dx=e.changedTouches[0].clientX-tx;if(Math.abs(dy)>50&&Math.abs(dy)>Math.abs(dx))go(cur+(dy>0?1:-1));else if(Math.abs(dx)>50)go(cur+(dx>0?1:-1));ty=null},{passive:true});
+addEventListener('hashchange',()=>{const k=parseInt(location.hash.slice(1));if(k>0&&k<=scenes.length&&k-1!==cur)go(k-1)});
+const fit=()=>{const sc=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(-50%,-50%) scale(${sc})`;if(cur>=0&&scenes[cur].querySelector('#gg'))placeMarks()};
+addEventListener('resize',fit);fit();
+const h=parseInt(location.hash.slice(1));go(h>0&&h<=scenes.length?h-1:0,true);
+})();
+</script>
+</body>
+</html>
