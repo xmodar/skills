@@ -2,7 +2,7 @@
 """leadership-slides engine CLI.
 
 Plain commands (no browser):
-  uv run -q --no-project python deck.py new <project> [--title T] [--lang ar|en] [--theme NAME] [--mode talk|workshop]
+  uv run -q --no-project python deck.py new <project> [--title T] [--lang ar|en] [--theme NAME] [--mode talk|workshop] [--brand sdaia --style keynote|guide]
   uv run -q --no-project python deck.py build <deck-dir> [--theme NAME] [--out FILE]
   uv run -q --no-project python deck.py ls <deck-dir>
   uv run -q --no-project python deck.py text <deck-dir> [--out FILE.md]
@@ -43,6 +43,8 @@ CORE = os.path.join(ENGINE, "core")
 THEMES = os.path.join(ENGINE, "themes")
 STARTER = os.path.join(ENGINE, "starter")
 RTL_LANGS = {"ar", "fa", "ur", "he"}
+BRANDS = os.path.join(ENGINE, "brand")
+STARTER_SDAIA = os.path.join(ENGINE, "starter-sdaia")
 BAD_FS = re.compile(r'[<>:"/\\|?*\x00-\x1f]')
 
 
@@ -294,7 +296,8 @@ def build(deck_dir, theme=None, out=None, quiet=False):
         deck_css = inline_assets(rd(os.path.join(deck_dir, "deck.css")), deck_dir, problems, "deck.css")
     deck_js = rd(os.path.join(deck_dir, "deck.js")) if os.path.exists(os.path.join(deck_dir, "deck.js")) else ""
 
-    css = "\n".join([theme_css, bcss, rd(os.path.join(CORE, "base.css")), rd(os.path.join(CORE, "sims.css")), deck_css])
+    css = "\n".join([theme_css, bcss, rd(os.path.join(CORE, "base.css")), rd(os.path.join(CORE, "sims.css")),
+                     rd(os.path.join(CORE, "keynote.css")), deck_css])
     js = rd(os.path.join(CORE, "app.js")).replace("/*{{DEMOS}}*/", deck_js)
 
     icons = rd(os.path.join(CORE, "icons.svg"))
@@ -325,7 +328,10 @@ def build(deck_dir, theme=None, out=None, quiet=False):
               "TITLE": htmlmod.escape(title), "SHORT_TITLE": htmlmod.escape(cfg.get("short_title", title)),
               "LOGOS": logos, "NEXT_ARROW": "←" if direction == "rtl" else "→", "PREV_ARROW": "→" if direction == "rtl" else "←",
               "PRESENTER": htmlmod.escape(cfg.get("presenter", "")), "HOST": htmlmod.escape(cfg.get("host", "")),
-              "DATE": htmlmod.escape(cfg.get("date", ""))}
+              "DATE": htmlmod.escape(cfg.get("date", "")),
+              "CHROME": re.sub(r"[^a-z]", "", (cfg.get("chrome") or "classic").lower()) or "classic",
+              "PREPARED": htmlmod.escape(cfg.get("prepared_for", "")),
+              "FOOT_LOGOS": logos if cfg.get("footer_logo", True) else ""}
     for k, v in simple.items():
         html = html.replace("{{%s}}" % k, v)
     html = re.sub(r"\{\{S:(\w+)\}\}", lambda m: htmlmod.escape(strings.get(m.group(1), m.group(1))), html)
@@ -444,19 +450,41 @@ def cmd_new(a):
     for d in ("brief", "deck/screens", "deck/brand", "build", "versions"):
         os.makedirs(os.path.join(proj, d), exist_ok=True)
     cfg = json.loads(rd(os.path.join(STARTER, "deck.json")))
+    kit, style = None, None
+    if a.brand:
+        kp = os.path.join(BRANDS, a.brand, "brand.json")
+        if not os.path.exists(kp):
+            raise SystemExit("brand kit not found: %s (have: %s)" % (a.brand, ", ".join(sorted(os.listdir(BRANDS)))))
+        kit = json.loads(rd(kp))
+        style = a.style or ("guide" if a.mode == "workshop" else "keynote")
+        st = kit["styles"][style]
+        a.theme = a.theme or st["theme"]
+        a.mode = a.mode or st.get("mode", "talk")
+        cfg["chrome"] = st.get("chrome", "classic")
+    a.theme = a.theme or "midnight"
+    a.mode = a.mode or "talk"
     cfg.update({"title": a.title or cfg["title"], "lang": a.lang, "theme": a.theme, "mode": a.mode})
     if a.lang not in RTL_LANGS:
         cfg["parts"] = [{"id": "why", "label": "Why it matters"}, {"id": "uses", "label": "What it can do"},
                         {"id": "lead", "label": "For leaders"}, {"id": "care", "label": "Responsibility"}, {"id": "end", "label": "Close"}]
     cfg["brand"] = {"logos": [], "colors": {}}
+    if kit:
+        for f in kit["logos"].values():
+            shutil.copy(os.path.join(BRANDS, a.brand, f), os.path.join(deck, "brand", f))
+        cfg["brand"]["logos"] = ["brand/" + kit["logos"]["reversed"]]
+        if style == "keynote":
+            cfg["prepared_for"] = ""
+            cfg["orb"] = True
     wr(os.path.join(deck, "deck.json"), json.dumps(cfg, ensure_ascii=False, indent=2) + "\n")
     skel = os.path.join(STARTER, "screens") if a.lang == "ar" else os.path.join(STARTER, "skeleton-en")
+    if kit and style == "keynote":
+        skel = os.path.join(STARTER_SDAIA, "skeleton-ar" if a.lang == "ar" else "skeleton-en")
     for n in ("00-cover.html", "90-sources.html", "99-close.html"):
         shutil.copy(os.path.join(skel, n), os.path.join(deck, "screens", n))
     wr(os.path.join(deck, "deck.css"), "/* deck-specific styles (staged demos). Use theme tokens: var(--a1), var(--p-ink)... */\n")
     wr(os.path.join(deck, "deck.js"), "/* deck-specific demo hooks, e.g.\nDEMO.myscreen = { enter: function (scr, forward) {}, beat: function (scr, b, prev, instant) {}, leave: function (scr) {}, final: function (scr) {} };\n*/\n")
     print("project:", proj)
-    print("deck   :", deck, "(cover, sources and close screens copied; copy more patterns from %s)" % os.path.join(STARTER, "screens"))
+    print("deck   :", deck, "(cover, sources and close screens copied; copy more patterns from %s)" % (os.path.join(STARTER_SDAIA, "screens") if (kit and style == "keynote") else os.path.join(STARTER, "screens")))
 
 
 def cmd_snapshot(a):
@@ -871,7 +899,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
     s = sp.add_parser("new"); s.add_argument("project"); s.add_argument("--title"); s.add_argument("--lang", default="ar")
-    s.add_argument("--theme", default="midnight"); s.add_argument("--mode", default="talk", choices=["talk", "workshop"]); s.set_defaults(fn=cmd_new)
+    s.add_argument("--theme"); s.add_argument("--mode", choices=["talk", "workshop"])
+    s.add_argument("--brand", help="brand kit in engine/brand/ (e.g. sdaia): copies its logos and picks its theme")
+    s.add_argument("--style", choices=["keynote", "guide"], help="with --brand: keynote (cinematic talk) or guide (hands-on workshop)")
+    s.set_defaults(fn=cmd_new)
     s = sp.add_parser("build"); s.add_argument("deck"); s.add_argument("--theme"); s.add_argument("--out")
     s.set_defaults(fn=lambda a: build(a.deck, a.theme, a.out))
     s = sp.add_parser("ls"); s.add_argument("deck"); s.set_defaults(fn=cmd_ls)

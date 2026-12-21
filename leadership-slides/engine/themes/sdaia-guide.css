@@ -1,0 +1,28 @@
+/* sdaia-guide — the look of SDAIA's own hands-on guides (RAIA): saturated royal
+   blue with soft diagonal light beams in SDAIA amber and teal, amber-to-orange
+   calls to action, serif headings, a glowing guide orb. For workshops with a
+   narrator, step cards and app simulators (new --brand sdaia --style guide). */
+:root{
+  --scheme:dark;
+  --bg-0:#170f96; --bg-1:#1d14aa; --bg-2:#2a22c4;
+  --bg-art:linear-gradient(118deg,transparent 0 54%,rgba(253,189,77,.30) 61%,rgba(255,102,51,.10) 68%,transparent 74%),linear-gradient(118deg,transparent 0 14%,rgba(51,204,153,.20) 24%,transparent 36%),linear-gradient(150deg,#1a0f9c 0%,#2a22c9 48%,#1b148f 100%);
+  --bg-print:linear-gradient(118deg,transparent 0 54%,rgba(253,189,77,.30) 61%,rgba(255,102,51,.10) 68%,transparent 74%),linear-gradient(118deg,transparent 0 14%,rgba(51,204,153,.20) 24%,transparent 36%),linear-gradient(150deg,#1a0f9c 0%,#2a22c9 48%,#1b148f 100%);
+  --bg-deco:linear-gradient(62deg,transparent 0 30%,rgba(0,0,20,.12) 30% 52%,transparent 52%);
+  --bg-deco-mask:none;
+  --grain:.14;
+  --ink:#eef0ff; --ink-2:#cfd2fa; --ink-3:#a2a6e6; --head:#ffffff;
+  --glass:rgba(255,255,255,.08); --glass-2:rgba(255,255,255,.14); --line:rgba(255,255,255,.2);
+  --surface:#1e1597; --scrim:rgba(12,6,80,.78); --shadow:rgba(8,4,60,.55); --shadow-soft:rgba(8,4,60,.35);
+  --pill-bg:#ffffff; --pill-ink:#1b148f;
+  --a1:#fdbd4d; --a1b:#ff6633; --a1-ink:#2a1300;
+  --a2:#33cc99; --a2-ink:#04261a; --a3:#66ccff;
+  --a4:#273470; --a4-ink:#ffffff; --a5:#99d633; --bad:#ff9a86;
+  --paper:#f7f5f0; --card:#ffffff; --p-ink:#1f1d2b; --p-mute:#6b6878; --p-line:#e7e3da; --p-soft:#efece4;
+  --p-blue:#3b32d8; --p-green:#16935f; --p-amber:#c06a00; --p-red:#cc3d3d;
+  --orb:#66ccff,#33cc99,#99d633,#ffffff,#66ccff,#3cd2ff;
+  --kn-grad:linear-gradient(90deg,#fdbd4d,#ff6633);
+  --kn-glow:#66ccff;
+  --font-body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;
+  --font-head:"Markazi Text","IBM Plex Sans Arabic","Segoe UI",serif;
+  --ease:cubic-bezier(.22,.8,.26,1);
+}

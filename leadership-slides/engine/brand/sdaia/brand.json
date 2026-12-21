@@ -1,0 +1,15 @@
+{
+  "name": "SDAIA",
+  "full_name": "Saudi Data & AI Authority",
+  "full_name_ar": "الهيئة السعودية للبيانات والذكاء الاصطناعي",
+  "source": "Reversed (light) logo taken unchanged from SDAIA's own RAIA guide deck (v14); only an editor's live-reload script was removed.",
+  "logos": { "reversed": "sdaia-logo-reversed.svg" },
+  "palette": {
+    "navy": "#273470", "violet": "#6258A6", "sky": "#66CCFF", "teal": "#33CC99",
+    "lime": "#99D633", "amber": "#FDBD4D", "orange": "#FF6633"
+  },
+  "styles": {
+    "keynote": { "theme": "sdaia", "chrome": "keynote", "mode": "talk" },
+    "guide": { "theme": "sdaia-guide", "chrome": "classic", "mode": "workshop" }
+  }
+}

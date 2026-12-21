@@ -14,10 +14,12 @@ Inputs: the approved `brief/30-outline.md`, `brief/glossary.md`, `brief/10-audie
 If `deck/` does not exist yet:
 
 ```bash
-uv run -q --no-project python "$ENGINE/deck.py" new "<project>" --title "<title>" --lang ar --theme midnight --mode talk
+uv run -q --no-project python "$ENGINE/deck.py" new "<project>" --title "<title>" --lang ar --brand sdaia --style keynote|guide
 ```
 
-Edit `deck/deck.json`: `title`, `short_title` (top bar), `presenter`, `host`, `minutes`, `parts` (ids and labels from the outline), `theme`, and the `brand` block (see `brand-theme`). Optional: `strings` to override any UI string, `orb: false` to drop the dotted sphere, `output` for the file name.
+`keynote` copies the SDAIA keynote cover, sources and close screens; build `$ENGINE/starter-sdaia` to see every keynote pattern (agenda, chapter divider, nested rings, tokens, next-word bars, case study with stamp, tabs, timeline with scenarios). `guide` uses the workshop patterns in `$ENGINE/starter/screens/`. For keynote decks also set `prepared_for` (for example "Prepared for the Ministry of …" / «أُعدّت لوزارة …») in `deck.json`.
+
+Edit `deck/deck.json`: `title`, `short_title` (top bar), `chrome` (`keynote` or `classic`), `prepared_for` (keynote footer pill), `footer_logo` (false hides the small keynote footer logo), `presenter`, `host`, `minutes`, `parts` (ids and labels from the outline), `theme`, and the `brand` block (see `brand-theme`). Optional: `strings` to override any UI string, `orb: false` to drop the dotted sphere, `output` for the file name.
 
 ## 2. Write screens
 

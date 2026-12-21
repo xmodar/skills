@@ -18,11 +18,21 @@ uv run -q --no-project python "$ENGINE/deck.py" themes
 | `ivory` | light, minimal, elegant: warm paper, charcoal type, gold and teal |
 | `emerald` | deep green with gold; formal and governmental |
 | `graphite` | near-black, almost monochrome, one electric-blue accent |
+| `sdaia` | **SDAIA keynote** (house default for talks): near-black navy, violet and teal glows, bold sans headings, SDAIA palette; use with `"chrome": "keynote"` |
+| `sdaia-guide` | **SDAIA guide** (house default for workshops): royal blue with amber and teal light beams, amber calls to action, serif headings (the RAIA look) |
+
+## 0. SDAIA house brand (default)
+
+This plugin's decks are SDAIA decks unless the user says otherwise. The kit lives in `ENGINE/brand/sdaia/`: `sdaia-logo-reversed.svg` (the official reversed logo for dark backgrounds, unchanged from SDAIA's own RAIA guide) and `brand.json` (palette and the two styles). `deck.py new --brand sdaia --style keynote|guide` copies the logo into `deck/brand/` and sets theme, chrome and mode.
+
+SDAIA palette (from the logo): navy `#273470`, violet `#6258A6`, sky `#66CCFF`, teal `#33CC99`, lime `#99D633`, amber `#FDBD4D`, orange `#FF6633`. Use them through theme tokens only. Do not recolour, redraw, crop or animate the logo; the decorative "mosaic" art (`canvas.mosaic`) is an original triangle pattern in these colours, not the logo symbol, and must stay visibly different from it. Both SDAIA themes are dark; for a light deck ask the user for SDAIA's official positive (dark-wordmark) logo instead of recolouring the reversed one.
+
+Co-branding: SDAIA first; add the host's logo after it only if the host agrees (`brand.logos` order is display order). Never carry over another organisation's branding from a reference deck (its logo, typeface, signature colour or "prepared by" line).
 
 ## 1. Collect brand assets
 
 - **Logos**: ask the user for the host's official files first (SVG preferred, else a PNG with a transparent background at ≥ 600 px wide). If they point to the official website, you may save the logo file from the host's own site into `deck/brand/` for this deck; never take logos from third-party sites, and never alter a logo's colours or proportions. A dark-background deck needs the light (reversed) logo version; ask for it if the site shows only the dark one.
-- **Co-branding**: the host's logo is primary. Add the presenter's organisation only if the host agrees, and confirm the order. Do not reuse logos or brand looks from other projects or reference decks.
+- **Co-branding**: the host's logo is primary. Add the presenter's organisation only if the host agrees, and confirm the order. Do not reuse logos or brand looks from other projects or reference decks (the SDAIA kit is the exception: it is the house brand).
 - **Colours**: from the brand guide if there is one; otherwise extract from the SVG logo or the site's CSS:
 
 ```bash

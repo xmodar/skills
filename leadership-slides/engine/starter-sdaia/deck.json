@@ -1,0 +1,23 @@
+{
+  "title": "Demystifying AI",
+  "short_title": "Demystifying AI",
+  "lang": "en",
+  "theme": "sdaia",
+  "chrome": "keynote",
+  "mode": "talk",
+  "minutes": 45,
+  "presenter": "Presenter name",
+  "host": "Host entity",
+  "date": "",
+  "prepared_for": "Prepared for the host entity",
+  "parts": [
+    { "id": "p1", "label": "AI: Past, Present & Future" },
+    { "id": "p2", "label": "The Economics of Modern AI" },
+    { "id": "p3", "label": "AI-Powered Organisations" },
+    { "id": "p4", "label": "Making AI Real" }
+  ],
+  "brand": {
+    "logos": ["brand/sdaia-logo-reversed.svg"],
+    "colors": {}
+  }
+}

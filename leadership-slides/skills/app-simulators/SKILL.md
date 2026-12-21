@@ -7,6 +7,10 @@ description: Design and build illustrated app interfaces ("simulators") and guid
 
 A simulator is an **illustration** of an app, drawn in HTML inside the deck, never a screenshot and never a live embed. It shows a leader where to click and what they should expect to see, while the real tool runs on their second screen or in another window. The engine's kit is in `ENGINE/core/sims.css` (`ENGINE = <this skill's base directory>/../../engine`); patterns are in `ENGINE/starter/screens/32-tools.html`, `33-guide.html`, `34-usecases.html`, and the app windows in `21`–`24`, `30`, `31`.
 
+## Look
+
+SDAIA workshops use `deck.py new … --brand sdaia --style guide`: theme `sdaia-guide` (royal blue, amber and teal beams, amber buttons, serif headings, glowing guide orb), the SDAIA logo at the top end, and the journey bar. This is the look of SDAIA's own RAIA hands-on guides; keep its structure (welcome with the orb and a typed greeting, a programme briefing, tool picker, set-up steps, use-case cards with level and time, then guided steps with an illustration on one side and the step card with a prompt on the other).
+
 ## Workshop journey
 
 Use the deck's `parts` as the journey (4 to 5 parts), for example:

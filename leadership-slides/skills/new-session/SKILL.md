@@ -30,8 +30,15 @@ Everything lives in one project folder the user keeps (ask where; default to a n
 Create the skeleton with:
 
 ```bash
-uv run -q --no-project python "$ENGINE/deck.py" new "<project>" --title "<title>" --lang ar|en --theme midnight --mode talk|workshop
+uv run -q --no-project python "$ENGINE/deck.py" new "<project>" --title "<title>" --lang ar|en --brand sdaia --style keynote|guide
 ```
+
+`--brand sdaia` is the default for this plugin (house rule 29). Pick the style from the format:
+
+- **keynote** (presenter-led talk or briefing): theme `sdaia`, `"chrome": "keynote"`. Cinematic dark stage, a title at the top, chapter tag, caption line at the bottom, "Prepared for" pill, chapter dividers, agenda cards and explainer visuals. Gallery: `$ENGINE/starter-sdaia`.
+- **guide** (hands-on workshop): theme `sdaia-guide`, classic chrome with the journey bar. Royal-blue guide with a narrator orb, step cards and app simulators (the look of SDAIA's own RAIA guides). Patterns: `$ENGINE/starter/screens/32-34`.
+
+Without `--brand`, `--theme` and `--mode` work as before.
 
 ## Stage 0: capture the request
 
@@ -39,6 +46,7 @@ Write `brief/00-request.md` with what is known and what is missing:
 
 - **Host entity** and the unit that asked; **audience** (titles, seniority, expected attendance, who the most senior person is).
 - **Topic** in the host's words; **purpose** (awareness, decision, adoption, hands-on skills).
+- **Style**: SDAIA keynote (talk) or SDAIA guide (workshop); see below. Ask only if the format leaves it unclear.
 - **Format**: presenter-led talk (only the presenter has a machine) or hands-on workshop (participants have devices and an AI tool) or hybrid. This changes everything: talks use staged demos, workshops use guided steps and app simulators.
 - **Duration** (plan content for about 85% of it), **venue**, **date**, **language** (Arabic RTL, English, bilingual), **presenter** name and organisation.
 - **Constraints**: approved or national tools, data classification rules, topics or outlets to avoid, co-branding, anything the host asked not to show.

@@ -4,6 +4,18 @@ A Claude Code plugin for preparing sessions for senior leaders: research the hos
 
 Example: *"Prepare a 40-minute session on AI for the leadership of a ministry"* → audience dossier with dated sources → three or four proposals → approved outline → branded deck with presenter window, PDF backup and printed run sheet.
 
+## SDAIA branding (default)
+
+Decks are SDAIA-branded by default: `engine/brand/sdaia/` holds the official reversed SDAIA logo and palette, and `deck.py new --brand sdaia` applies them with one of two styles built from SDAIA reference decks:
+
+- `--style keynote`: theme `sdaia` + keynote chrome. Cinematic dark explainer for talks: agenda cards, chapter dividers, nested-ring field map, tokens, next-word bars, a real case with a stamp, tabs, a timeline with scenarios, "Prepared for" pill. Gallery: `engine/starter-sdaia`.
+- `--style guide`: theme `sdaia-guide`. Royal-blue hands-on guide with narrator orb, step cards and app simulators (SDAIA's RAIA look).
+
+```bash
+uv run -q --no-project python $ENGINE/deck.py new my-talk --title "..." --lang ar --brand sdaia --style keynote
+uv run -q --no-project python $ENGINE/deck.py build $ENGINE/starter-sdaia --out gallery.html
+```
+
 ## Skills
 
 | Skill | Use it for |
@@ -31,7 +43,7 @@ uv run -q --no-project --with playwright python $ENGINE/deck.py modes "my-sessio
 
 Other commands: `ls`, `text` (screen text and notes for review), `snapshot` (versions), `compare` (two versions side by side), `shots` (contact sheet), `preview-themes`, `themes`, `palette` (colours in a logo or stylesheet), `contrast`.
 
-Themes: `midnight`, `royal`, `ivory`, `emerald`, `graphite`. Build `engine/starter` to see every layout and simulator pattern.
+Themes: `sdaia` (keynote), `sdaia-guide` (workshop), `midnight`, `royal`, `ivory`, `emerald`, `graphite`. Build `engine/starter` to see every layout and simulator pattern.
 
 Requirements: [uv](https://docs.astral.sh/uv/) (Python is fetched automatically) and, for the checks and PDFs, an installed Chrome or Edge (used through Playwright).
 
@@ -43,4 +55,4 @@ Load it for one session from a local checkout:
 claude --plugin-dir path/to/skills/leadership-slides
 ```
 
-Fonts: IBM Plex Sans Arabic and Markazi Text are embedded under the SIL Open Font License (see `engine/fonts/OFL.txt`). The plugin ships no organisation's logo; each deck brings its host's branding.
+Fonts: IBM Plex Sans Arabic and Markazi Text are embedded under the SIL Open Font License (see `engine/fonts/OFL.txt`). The plugin ships one organisation's logo, SDAIA's (its house brand, in `engine/brand/sdaia/`); a host's logo is added per deck with the host's agreement.

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{LANG}}" dir="{{DIR}}" data-theme="{{THEME}}" data-mode="{{DECKMODE}}">
+<html lang="{{LANG}}" dir="{{DIR}}" data-theme="{{THEME}}" data-mode="{{DECKMODE}}" class="chrome-{{CHROME}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -29,6 +29,7 @@
       <div class="logos">{{LOGOS}}</div>
     </header>
 
+    <div class="chap" id="chapTag"></div>
     <div class="substeps" id="substeps"></div>
 
     <main id="screens">
@@ -37,6 +38,8 @@
 
     <div class="navbar" id="navbar"><span class="nav-count" id="navCount"></span></div>
     <div class="progress"><i id="progressFill"></i></div>
+    <div class="foot-logo">{{FOOT_LOGOS}}</div>
+    <div class="prep">{{PREPARED}}</div>
 
     <div class="overlay" id="hub" hidden>
       <div class="ov-card">

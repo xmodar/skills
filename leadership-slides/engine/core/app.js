@@ -38,6 +38,7 @@
     $$('[data-b]', s).forEach(function (e) { max = Math.max(max, +e.dataset.b); });
     $$('[data-bo]', s).forEach(function (e) { max = Math.max(max, +e.dataset.bo); });
     $$('[data-reveal]', s).forEach(function (e) { max = Math.max(max, +e.dataset.reveal); });
+    $$('[data-cur]', s).forEach(function (e) { e.dataset.cur.split('-').forEach(function (v) { max = Math.max(max, +v || 0); }); });
     if (s.dataset.beats) max = Math.max(max, +s.dataset.beats);
     var tpl = $('template.notes', s);
     return {
@@ -115,9 +116,17 @@
     if (on && e.dataset.until !== undefined) on = b < +e.dataset.until;
     return on;
   }
+  /* data-cur="n" or "n-m": the element gets class "cur" while the step is in that range (tabs, rings, agenda) */
+  function applyCur(scr, b) {
+    $$('[data-cur]', scr).forEach(function (e) {
+      var r = e.dataset.cur.split('-'), a = +r[0], z = r.length > 1 ? (r[1] === '' ? 1e9 : +r[1]) : a;
+      e.classList.toggle('cur', b >= a && b <= z);
+    });
+  }
   function applyBeats(m, b, instant) {
     var scr = m.el;
     for (var n = 1; n <= m.beats; n++) scr.classList.toggle('at-' + n, b >= n);
+    applyCur(scr, b);
     $$('[data-b],[data-bo]', scr).forEach(function (e) {
       var want = isOn(e, b), was = e.classList.contains('on');
       if (want === was) return;
@@ -208,6 +217,8 @@
     var inPath = pathIndex(cur);
     root.classList.toggle('bare', cur.el.classList.contains('full') && cur.part === 'open');
     $('#topbar').style.opacity = cur.el.classList.contains('nobar') ? 0 : 1;
+    var chap = $('#chapTag');
+    if (chap) chap.innerHTML = (pi >= 0 && !cur.el.hasAttribute('data-nochap')) ? '<b>' + pad(pi + 1) + '</b><i></i><span>' + (PART_NAME[cur.part] || '') + '</span>' : '';
     $$('.st', journey).forEach(function (st, k) {
       st.classList.toggle('cur', k === pi);
       st.classList.toggle('done', pi > k || cur.part === 'extra');
@@ -388,6 +399,7 @@
       prepType(m.el);
       $$('[data-b],[data-bo]', m.el).forEach(function (e) { e.classList.add('on'); });
       for (var n = 1; n <= m.beats; n++) m.el.classList.add('at-' + n);
+      applyCur(m.el, m.beats);
       fx(m.el, 'final');
       $$('.choice .opt', m.el).forEach(function (o) { o.classList.add('open'); });
       var h = el('div', 'p-head', '<span>' + (PART_NAME[m.part] || '') + (m.stepLabel ? ' · ' + m.stepLabel : '') + '</span>');
@@ -456,15 +468,57 @@
       ctx.globalAlpha = 1;
     };
   }
+  /* ---------------- mosaic: a hexagon of glowing triangles in the --orb colours (canvas.mosaic) ---------------- */
+  function makeMosaic(cv, css, seed) {
+    var dpr = Math.min(2, window.devicePixelRatio || 1), S2 = css * dpr; cv.width = cv.height = S2;
+    var cols = orbColors(), ctx = cv.getContext('2d'), c = S2 / 2, R = S2 * 0.42, n = +(cv.dataset.n || 7), tris = [];
+    var rnd = (function (s) { return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; })(seed * 7919 + 13);
+    var h = R / n, w = h * 2 / Math.sqrt(3);
+    for (var row = -n; row < n; row++) {
+      for (var col = -2 * n; col <= 2 * n; col++) {
+        var up = ((row + col) % 2 + 2) % 2 === 0;
+        var x0 = c + col * w / 2, y0 = c + row * h, cx = x0, cy = y0 + h / 2;
+        var dx = cx - c, dy = cy - c, ang = Math.atan2(dy, dx), dist = Math.sqrt(dx * dx + dy * dy);
+        var hexR = R * Math.cos(Math.PI / 6) / Math.cos(((ang % (Math.PI / 3)) + Math.PI / 3) % (Math.PI / 3) - Math.PI / 6);
+        if (dist > hexR * 0.98) continue;
+        var keep = rnd(); if (keep < 0.14) continue;
+        var ci = Math.floor((((ang + Math.PI) / (2 * Math.PI)) * cols.length + seed) % cols.length);
+        tris.push({ up: up, x: x0, y: y0, c: cols[ci], c2: cols[(ci + 1) % cols.length], d: dist / R, p: rnd() * 6.28, s: 0.82 + rnd() * 0.12 });
+      }
+    }
+    return function draw(t) {
+      ctx.clearRect(0, 0, S2, S2);
+      var g = ctx.createRadialGradient(c, c, R * 0.05, c, c, R * 1.25);
+      g.addColorStop(0, hexA(cols[0], 0.22)); g.addColorStop(1, hexA(cols[0], 0));
+      ctx.fillStyle = g; ctx.fillRect(0, 0, S2, S2);
+      for (var k = 0; k < tris.length; k++) {
+        var q = tris[k], a = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 0.0011 + q.p + q.d * 3)) * (1 - 0.45 * q.d);
+        var s = q.s, mx = q.x, my = q.y + h / 2;
+        var p1, p2, p3;
+        if (q.up) { p1 = [mx, my - h / 2 * s]; p2 = [mx - w / 2 * s, my + h / 2 * s]; p3 = [mx + w / 2 * s, my + h / 2 * s]; }
+        else { p1 = [mx, my + h / 2 * s]; p2 = [mx - w / 2 * s, my - h / 2 * s]; p3 = [mx + w / 2 * s, my - h / 2 * s]; }
+        var lg = ctx.createLinearGradient(p2[0], p2[1], p3[0], p1[1]);
+        lg.addColorStop(0, hexA(q.c, a)); lg.addColorStop(1, hexA(q.c2, a * 0.75));
+        ctx.fillStyle = lg;
+        ctx.beginPath(); ctx.moveTo(p1[0], p1[1]); ctx.lineTo(p2[0], p2[1]); ctx.lineTo(p3[0], p3[1]); ctx.closePath(); ctx.fill();
+      }
+    };
+  }
   var orbs = [];
   function orbsInit() {
-    if (CFG.orb === false) { root.classList.add('no-orb'); return; }
+    $$('canvas.mosaic').forEach(function (cv, i) {
+      var size = +(cv.dataset.size || cv.getAttribute('width') / 2 || 300);
+      orbs.push({ cv: cv, draw: makeMosaic(cv, size, +(cv.dataset.seed || i + 1)) });
+    });
+    if (CFG.orb === false) { root.classList.add('no-orb'); }
+    else {
     var hero = $('#heroCanvas');
     if (hero) orbs.push({ cv: hero, draw: makeOrb(hero, 820, 1500, 0.00016, true), hero: true });
     $$('#markOrb, canvas.orb').forEach(function (cv) {
       var size = +(cv.dataset.size || cv.getAttribute('width') / 2 || 44);
       orbs.push({ cv: cv, draw: makeOrb(cv, size, size > 120 ? 600 : 170, 0.00045, size > 120) });
     });
+    }
     if (MODE === 'print') { orbs.forEach(function (o) { o.draw(9000); }); return; }
     var last = -100;
     (function loop(ts) {

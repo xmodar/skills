@@ -44,7 +44,7 @@ These rules come from several rounds of feedback on decks built for ministers an
 26. No on-hover navigation buttons; slide numbers always visible.
 27. Arrow keys follow reading direction: in RTL decks the left arrow goes forward, the right arrow back.
 28. Never use sparkle or star-burst icons (they read as crosses on projectors).
-29. Host branding only (plus the presenter's organisation if the host agrees); never reuse another project's logo or branding.
+29. SDAIA is the house brand: decks carry the SDAIA kit (`--brand sdaia`: SDAIA logo, palette and the `sdaia` or `sdaia-guide` theme) unless the user asks for another look. Add the host's logo only with the host's agreement and in the agreed order. Never reuse another organisation's logo or brand look, including those of reference decks the user shares (for example a consultancy's logo, typeface or signature colour); take their structure and ideas, not their brand.
 30. Every live element has a Plan B: staged demos inside the file, a one-page-per-screen PDF, and a printed run sheet with notes, timings and source links.
 
 ## Delivery
