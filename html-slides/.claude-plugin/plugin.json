@@ -1,0 +1,6 @@
+{
+  "name": "html-slides",
+  "version": "1.0.0",
+  "description": "Build single-file, offline, interactive HTML slide decks: SDAIA Academy decks, leadership talks and hands-on workshops with presenter mode and app simulators, cinematic progress decks with lamps and a Gantt, and cinematic strategy decks with flags and big numbers. Includes the SDAIA and Academy brand kit, themes, revisions and visual QA.",
+  "keywords": ["slides", "presentation", "html", "deck", "arabic", "rtl", "sdaia", "academy", "workshop", "cinematic"]
+}
